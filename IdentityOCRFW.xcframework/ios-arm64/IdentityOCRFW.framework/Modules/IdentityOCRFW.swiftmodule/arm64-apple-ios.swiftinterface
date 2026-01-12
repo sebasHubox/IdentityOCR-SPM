@@ -1,0 +1,89 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.2.3 effective-5.10 (swiftlang-6.2.3.3.21 clang-1700.6.3.2)
+// swift-module-flags: -target arm64-apple-ios16.6 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name IdentityOCRFW
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.3
+import CryptoKit
+import DeveloperToolsSupport
+import Foundation
+import Security
+import Swift
+import SwiftUI
+import UIKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public struct BiographicInfo : Swift.Codable {
+  public var alertas: [Swift.String]
+  public var extranjero: Swift.Bool?
+  public var biograficos: IdentityOCRFW.Biografico
+  public var registro: Swift.String?
+  public var vigencia: Swift.String
+  public var tipo: Swift.String?
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(alertas: [Swift.String], extranjero: Swift.Bool? = nil, biograficos: IdentityOCRFW.Biografico, registro: Swift.String? = nil, vigencia: Swift.String, tipo: Swift.String? = nil)
+  #endif
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct Biografico : Swift.Codable {
+  public var nombreCompleto: Swift.String
+  public var nombres: Swift.String?
+  public var apellido1: Swift.String?
+  public var apellido2: Swift.String?
+  public var domicilioCompleto: Swift.String?
+  public var calleNumero: Swift.String?
+  public var colonia: Swift.String?
+  public var cp: Swift.String?
+  public var entidad: Swift.String?
+  public var municipio: Swift.String?
+  public var seccion: Swift.String?
+  public var claveElector: Swift.String?
+  public var curp: Swift.String?
+  public var sexo: Swift.String
+  public var fechaNacimiento: Swift.String
+  public var cic: Swift.String?
+  public var ocr: Swift.String?
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(nombreCompleto: Swift.String, nombres: Swift.String? = nil, apellido1: Swift.String? = nil, apellido2: Swift.String? = nil, domicilioCompleto: Swift.String? = nil, calleNumero: Swift.String? = nil, colonia: Swift.String? = nil, cp: Swift.String? = nil, entidad: Swift.String? = nil, municipio: Swift.String? = nil, seccion: Swift.String? = nil, claveElector: Swift.String? = nil, curp: Swift.String? = nil, sexo: Swift.String, fechaNacimiento: Swift.String, cic: Swift.String? = nil, ocr: Swift.String? = nil)
+  #endif
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct CustomDataSend : Swift.Codable {
+  public init()
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct deviceData : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public protocol IdentityOCRListener {
+  func onSuccess(responseData: IdentityOCRFW.BiographicInfo)
+  func onError(status: Swift.Int, description: Swift.String)
+}
+public class IdentityOCR {
+  public var identityOCRListener: (any IdentityOCRFW.IdentityOCRListener)?
+  public var urlFront: Swift.String
+  public var urlBack: Swift.String
+  public var accessKey: Swift.String
+  public var secretKey: Swift.String
+  public var publicKey: Swift.String
+  public init()
+  public func getFrontOCR(imgFront: UIKit.UIImage, tipo: Swift.String)
+  public func getBackOCR(imgBack: UIKit.UIImage, tipo: Swift.String)
+  public func getOCR(imgFront: UIKit.UIImage, imgBack: UIKit.UIImage, tipo: Swift.String)
+  @objc deinit
+}
+extension UIKit.UIImage {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public class func gifImageWithName(_ name: Swift.String) -> UIKit.UIImage?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public class func gifImageWithData_(_ data: Foundation.Data) -> UIKit.UIImage?
+  #endif
+  public func base64() -> Swift.String
+}
+@_hasMissingDesignatedInitializers public class TokenGenerator {
+  @objc deinit
+}
